@@ -1,0 +1,18 @@
+﻿chamber_id;institution_id;period_type;period_label;size;valid_from;valid_to;source_system;source_url;record_updated_at
+FR_le_na_XI;FR_le_na;legislature;XIe législature;577;01.06.1997;19.06.2002;Assemblée nationale;https://www.assemblee-nationale.fr/histoire/leg5repnew.asp;27.10.2026
+FR_le_na_XII;FR_le_na;legislature;XIIe législature;577;19.06.2002;20.06.2007;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xiie-legislature-19-juin-2002-19-juin-2007;27.10.2026
+FR_le_na_XIII;FR_le_na;legislature;XIIIe législature;577;20.06.2007;20.06.2012;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xiiie-legislature-20-juin-2007-19-juin-2012;27.10.2026
+FR_le_na_XIV;FR_le_na;legislature;XIVe législature;577;20.06.2012;21.06.2017;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xive-legislature-20-juin-2012-20-juin-2017;27.10.2026
+FR_le_na_XV;FR_le_na;legislature;XVe législature;577;21.06.2017;22.06.2022;Assemblée nationale;https://www2.assemblee-nationale.fr/sycomore/liste/62;27.10.2026
+FR_le_na_XVI;FR_le_na;legislature;XVIe législature;577;22.06.2022;10.06.2024;Assemblée nationale;https://www2.assemblee-nationale.fr/sycomore/liste/63;27.10.2026
+FR_le_na_XVII;FR_le_na;legislature;XVIIe législature;577;18.07.2024;;Assemblée nationale;https://www.assemblee-nationale.fr/dyn/en/actualites-accueil-hub/calendrier-d-ouverture-de-la-17e-legislature;27.10.2026
+FR_le_se_1998;FR_le_se;composition_period;Composition après renouvellement de 1998;321;01.10.1998;01.10.2001;Sénat;https://www.senat.fr/connaitre-le-senat/lhistoire-du-senat/dossiers-dhistoire/composition-et-groupes-politiques-du-senat-de-la-ve-republique/composition-du-senat-au-6-octobre-1998.html;27.10.2026
+FR_le_se_2001;FR_le_se;composition_period;Composition après renouvellement de 2001;321;01.10.2001;01.10.2004;Sénat;https://www.senat.fr/connaitre-le-senat/renouvellement-senatorial-2001/evenement-elections-senatoriales-2001.html;27.10.2026
+FR_le_se_2004;FR_le_se;composition_period;Composition après renouvellement de 2004;331;01.10.2004;01.10.2008;Sénat;https://www.senat.fr/themas/infocompo_2004/infocompo_2004_mono.html;27.10.2026
+FR_le_se_2008;FR_le_se;composition_period;Composition après renouvellement de 2008;343;01.10.2008;01.10.2011;Sénat;https://www.senat.fr/themas/infocompo_2008/infocompo_2008_mono.html;27.10.2026
+FR_le_se_2011;FR_le_se;composition_period;Composition après renouvellement de 2011;348;01.10.2011;01.10.2014;Sénat;https://www.senat.fr/connaitre-le-senat/les-elections-du-25-septembre-2011.html;27.10.2026
+FR_le_se_2014;FR_le_se;composition_period;Composition après renouvellement de 2014;348;01.10.2014;02.10.2017;Sénat;https://www.senat.fr/senatoriales2014/index.html;27.10.2026
+FR_le_se_2017;FR_le_se;composition_period;Composition après renouvellement de 2017;348;02.10.2017;01.10.2020;Sénat;https://senatoriales2017.senat.fr/;27.10.2026
+FR_le_se_2020;FR_le_se;composition_period;Composition après renouvellement de 2020;348;01.10.2020;02.10.2023;Sénat;https://senatoriales2020.senat.fr/;27.10.2026
+FR_le_se_2023;FR_le_se;composition_period;Composition après renouvellement de 2023;348;02.10.2023;01.10.2026;Sénat;https://senatoriales2023.senat.fr/;27.10.2026
+FR_le_se_2026;FR_le_se;composition_period;Composition après renouvellement de 2026;348;01.10.2026;;Sénat;https://www.senat.fr/connaitre-le-senat/renouvellement-des-instances-du-senat-2026.html;27.10.2026

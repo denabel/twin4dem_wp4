@@ -1,0 +1,22 @@
+﻿cabinet_id;name;institution_id;size;valid_from;valid_to;source_system;source_url;record_updated_at
+FR_ex_cm_1;Raffarin I Government;FR_ex_cm;27;07.05.2002;17.06.2002;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_2;Raffarin II Government;FR_ex_cm;40;17.06.2002;31.03.2004;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_3;Raffarin III Government;FR_ex_cm;43;31.03.2004;31.05.2005;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_4;Villepin Government;FR_ex_cm;31;31.05.2005;18.05.2007;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_5;Fillon I Government;FR_ex_cm;20;18.05.2007;19.06.2007;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_6;Fillon II Government;FR_ex_cm;31;19.06.2007;14.11.2010;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_7;Fillon III Government;FR_ex_cm;32;14.11.2010;15.05.2012;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_8;Ayrault I Government;FR_ex_cm;34;15.05.2012;21.06.2012;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_9;Ayrault II Government;FR_ex_cm;37;21.06.2012;31.03.2014;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_10;Valls I Government;FR_ex_cm;30;31.03.2014;26.08.2014;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_11;Valls II Government;FR_ex_cm;38;26.08.2014;06.12.2016;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_12;Cazeneuve Government;FR_ex_cm;38;06.12.2016;15.05.2017;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_13;Philippe I Government;FR_ex_cm;23;15.05.2017;21.06.2017;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_14;Philippe II Government;FR_ex_cm;37;21.06.2017;03.07.2020;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_15;Castex Government;FR_ex_cm;42;03.07.2020;16.05.2022;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_16;Borne Government;FR_ex_cm;28;16.05.2022;09.01.2024;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_17;Attal Government;FR_ex_cm;35;09.01.2024;05.09.2024;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_18;Barnier Government;FR_ex_cm;36;05.09.2024;13.12.2024;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_19;Bayrou Government;FR_ex_cm;35;13.12.2024;09.09.2025;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_20;Lecornu I Government;FR_ex_cm;18;09.09.2025;10.10.2025;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
+FR_ex_cm_21;Lecornu II Government;FR_ex_cm;34;10.10.2025;;Wikipedia;https://fr.wikipedia.org/wiki/Liste_des_gouvernements_de_la_France;27.10.2026
