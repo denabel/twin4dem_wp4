@@ -1,6 +1,6 @@
-﻿institution_id;name;branch;country_id;source_system;record_updated_at
-FR_ex_pres;President of the French Republic;Executive;FR;;20.10.2026
-FR_ex_pm;Prime Minister of France;Executive;FR;;20.10.2026
-FR_ex_cm;Council of Ministers of France (Cabinet);Executive;FR;;20.10.2026
-FR_le_na;National Assembly;Legislative;FR;;20.10.2026
-FR_le_se;Senate;Legislative;FR;;20.10.2026
+institution_id,name,branch,country_id,source_system,record_updated_at
+c74f80ba-f3c3-5668-8a81-4697ebae2719,President of the French Republic,executive,c9b317fe-337d-52f1-8ea3-cf68f07d6418,TODO,2026-10-20T00:00:00+02:00
+7c879770-8d02-51c9-956e-1078984e607b,Prime Minister of France,executive,c9b317fe-337d-52f1-8ea3-cf68f07d6418,TODO,2026-10-20T00:00:00+02:00
+d1ca3cea-02e0-5078-a753-84cbd5bd6d1a,Council of Ministers of France (Cabinet),executive,c9b317fe-337d-52f1-8ea3-cf68f07d6418,TODO,2026-10-20T00:00:00+02:00
+3509534a-663c-5926-ac63-6541b299f704,National Assembly,legislative,c9b317fe-337d-52f1-8ea3-cf68f07d6418,TODO,2026-10-20T00:00:00+02:00
+e8edf359-2263-52ce-834a-59676473d00c,Senate,legislative,c9b317fe-337d-52f1-8ea3-cf68f07d6418,TODO,2026-10-20T00:00:00+02:00

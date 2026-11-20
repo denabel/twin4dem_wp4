@@ -1,5 +1,5 @@
-﻿country_id;name;source_system;record_updated_at
-CZ;Czech Republic;ISO 3166;27.10.2026
-NL;Netherlands;ISO 3166;27.10.2026
-FR;France;ISO 3166;27.10.2026
-HU;Hungary;ISO 3166;27.10.2026
+country_id,name,source_system,record_updated_at
+e3e153f1-a833-5dcb-b332-496bc287444f,Czech Republic,ISO 3166,2026-10-27T00:00:00+01:00
+c42fa954-398e-525b-a986-ffd2460e351d,Netherlands,ISO 3166,2026-10-27T00:00:00+01:00
+c9b317fe-337d-52f1-8ea3-cf68f07d6418,France,ISO 3166,2026-10-27T00:00:00+01:00
+aecc590e-e19e-5601-86fc-82811478bd0c,Hungary,ISO 3166,2026-10-27T00:00:00+01:00
