@@ -8,3 +8,13 @@ to_iso_timestamp <- function(x, format = "%d.%m.%Y", tz = "Europe/Berlin") {
   out <- format(time, "%Y-%m-%dT%H:%M:%S%z")
   sub("([+-]\\d{2})(\\d{2})$", "\\1:\\2", out)
 }
+
+# Converts dates like "19.06.2002" into ISO dates "2002-06-19"
+# (for date columns). Empty values stay NA.
+to_iso_date <- function(x, format = "%d.%m.%Y") {
+  d <- as.Date(x, format = format)
+  if (any(is.na(d) & !is.na(x))) {
+    stop("to_iso_date(): some values do not match the format ", format)
+  }
+  format(d, "%Y-%m-%d")
+}

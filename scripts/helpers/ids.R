@@ -9,6 +9,10 @@ TWIN4DEM_NS <- "6EB6C017-CEE7-4AE1-B0DD-4AC4A767D358"
 #   country      country       ISO 3166-1 alpha-2                   country:CZ
 #   institution  institution   institution code from raw data       institution:FR_EX_PRES
 #                              (ISO2 + branch + short name)
+#   chamber      chamber       chamber code from raw data           chamber:FR_LE_NA_XI
+#                              (institution code + period)
+#   cabinet      cabinet       cabinet code from raw data           cabinet:FR_EX_CM_RAFFARIN_1
+#                              (institution code + PM name + no.)
 
 
 # Builds a stable UUID from a prefix and one or more key parts,

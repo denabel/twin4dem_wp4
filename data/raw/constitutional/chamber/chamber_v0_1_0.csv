@@ -1,5 +1,5 @@
-﻿chamber_id;institution_id;period_type;period_label;size;valid_from;valid_to;source_system;source_url;record_updated_at
-FR_le_na_XI;FR_le_na;legislature;XIe législature;577;01.06.1997;19.06.2002;Assemblée nationale;https://www.assemblee-nationale.fr/histoire/leg5repnew.asp;27.10.2026
+chamber_id;institution_id;period_type;period_label;size;valid_from;valid_to;source_system;source_url;record_updated_at
+FR_le_na_XI;FR_le_na;legislature;XIe législature;577;12.06.1997;19.06.2002;Assemblée nationale;https://www.assemblee-nationale.fr/histoire/leg5repnew.asp;23.11.2026
 FR_le_na_XII;FR_le_na;legislature;XIIe législature;577;19.06.2002;20.06.2007;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xiie-legislature-19-juin-2002-19-juin-2007;27.10.2026
 FR_le_na_XIII;FR_le_na;legislature;XIIIe législature;577;20.06.2007;20.06.2012;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xiiie-legislature-20-juin-2007-19-juin-2012;27.10.2026
 FR_le_na_XIV;FR_le_na;legislature;XIVe législature;577;20.06.2012;21.06.2017;Assemblée nationale;https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/la-ve-republique/tous-les-deputes-depuis-1958/xive-legislature-20-juin-2012-20-juin-2017;27.10.2026
