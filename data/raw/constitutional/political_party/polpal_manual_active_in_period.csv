@@ -1,0 +1,58 @@
+polpalId;country;nameShort;nameEnglish;active_in_period;note
+9606;FRA;RPF;Rally for France;TRUE;founded 1999 (Pasqua), active until ~2011
+9607;FRA;MEI;Independent Ecological Movement;TRUE;founded 1994, still active
+9706;FRA;UPR;Popular Republican Union;FALSE;Alsatian party 1919-1946
+9801;FRA;LP;The Patriots;TRUE;founded 2017 (Philippot)
+9803;FRA;MRC;Citizen and Republican Movement;TRUE;founded 2003 (successor of MDC)
+9808;FRA;DP;Democrats and Progressives;TRUE;founded 2020
+9820;FRA;CdF;Feuillants Club;FALSE;French Revolution (1790s)
+9821;FRA;CdJ;Jacobin Club;FALSE;French Revolution (1790s)
+9822;FRA;P;The Plain;FALSE;French Revolution (1790s)
+9823;FRA;M;The Mountain;FALSE;French Revolution (1790s)
+9824;FRA;G;Girondins;FALSE;French Revolution (1790s)
+9825;FRA;T;Thermidorians;FALSE;French Revolution (1790s)
+9826;FRA;CdC;Club de Clichy;FALSE;French Revolution (1790s)
+9827;FRA;L;Liberal Party;FALSE;Bourbon Restoration (1815-1830)
+9828;FRA;PdM;Movement Party;FALSE;July Monarchy (1830s-1840s)
+9830;FRA;PR;Resistance Party;FALSE;July Monarchy (1830s-1840s)
+9831;FRA;MR;Moderate Republicans;FALSE;1848-1870
+9832;FRA;PO;Party of Order;FALSE;Second Republic (1848-1852)
+9833;FRA;DS;Democratic Socialists;FALSE;Second Republic (1849)
+9834;FRA;PB;Bonapartist Party;FALSE;19th century
+9835;FRA;GR;Republican Left;FALSE;1871-1885
+9836;FRA;UG;Left Union;FALSE;19th century
+9837;FRA;UR;Republican Union;FALSE;1870s-1880s
+9838;FRA;GRG;Government Republicans;FALSE;Third Republic parliamentary group (19th century)
+9839;FRA;UdD;Union of Rights;FALSE;Third Republic parliamentary group (1880s)
+9840;FRA;B;Boulangists;FALSE;1880s
+9779;NLD;PRDV;Party for Justice, Action and Progress;TRUE;founded May 2005, dissolved Dec 2005 (predecessor of 50PLUS)
+9781;NLD;NP;Neutral Party;FALSE;interwar period
+9782;NLD;MP;Middle Class Party;FALSE;interwar period
+9783;NLD;Pro;Progressive Netherlands;TRUE;founded 13 June 2026, merger of GroenLinks and PvdA
+9784;NLD;NSC;New Social Contract;TRUE;founded 2023
+9872;NLD;SP;Socialist Party;FALSE;interwar period (not today's SP)
+9873;NLD;CHP;Christian Historical Party;FALSE;early 20th century
+9874;NLD;CHK;Christian Historical Voters' League;FALSE;late 19th / early 20th century
+9875;NLD;Frisian;League of Electoral Associations on a Christian Historical Foundation in the province of Friesland;FALSE;late 19th / early 20th century
+9877;NLD;KDB;Catholic Democratic League;FALSE;interwar period
+9878;NLD;KDP;Catholic Democratic Party;FALSE;interwar period
+9902;NLD;PvdV;Freedom Party;FALSE;1946-1948 (predecessor of VVD)
+9947;HUN;KMP;Party of Communists in Hungary;FALSE;communist party 1918-1940s
+9955;HUN;MDNP;Hungarian Democratic People's Party;TRUE;1996-2005
+9957;HUN;NEP;Party of Normal Life;TRUE;founded in the 2020s
+9962;HUN;TISZA;Respect and Freedom Party;TRUE;founded 2020, led by Peter Magyar since 2024
+9963;HUN;MLP;Hungarian Liberal Party;TRUE;founded 2013
+9964;HUN;MMN;Everybody's Hungary People's Party;TRUE;founded 2023
+9965;HUN;MMM;Everyone's Hungary Movement;TRUE;founded 2018
+9967;HUN;DP;Deak Party;FALSE;1860s-1870s
+9968;HUN;LC;Left Centre;FALSE;1860s-1870s
+9969;HUN;O48;National Party of 1848;FALSE;19th century
+9970;HUN;CM;Civil Movement;TRUE;founded 24 April 2009
+9971;HUN;LdU;National Self-Government of Germans in Hungary;TRUE;minority national list since 2014
+9972;CZE;TL;The Left;TRUE;founded 2020s
+9973;CZE;AUTO;Motorists for Themselves;TRUE;founded 2017
+9974;CZE;Přísaha;Přísaha Civic Movement;FALSE;duplicate of polpalId 9002 (same Wikidata Q105425062) - keep 9002
+9975;CZE;SV-SOS;Rural Party – United Civic Forces;TRUE;active in the 2000s
+9976;CZE;Nad;Hope;TRUE;founded 2004
+9977;CZE;REAL;Realists;TRUE;founded 2017
+10020;CZE;EU TROLL;Yes, we will troll the European Parliament;TRUE;founded 2019
