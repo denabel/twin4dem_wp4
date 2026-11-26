@@ -17,7 +17,7 @@ raw_dir <- "data/raw/constitutional/political_party/"
 entities <- read_csv(paste0(raw_dir, "PolPaL_entities_2026-11-23_13-56.csv"),
                      col_types = cols(.default = col_character()))
 
-qids <- unique(na.omit(entities$wikidataId[entities$entityType == "PARTY"]))
+qids <- unique(na.omit(entities$wikidataId[entities$entityType %in% c("PARTY", "GROUPING")]))
 message(length(qids), " Wikidata IDs to query")
 
 # 2. Query: inception (P571) and dissolution (P576), each with precision

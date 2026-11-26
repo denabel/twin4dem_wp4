@@ -56,3 +56,23 @@ polpalId;country;nameShort;nameEnglish;active_in_period;note
 9976;CZE;Nad;Hope;TRUE;founded 2004
 9977;CZE;REAL;Realists;TRUE;founded 2017
 10020;CZE;EU TROLL;Yes, we will troll the European Parliament;TRUE;founded 2019
+9704;FRA;ARS;Republican and Social Action;FALSE;grouping: Fourth Republic group 1952-1954
+9780;NLD;CDA;Christian Democratic Appeal (federation);FALSE;grouping: federation 1975-1980, then party CDA
+9793;FRA;ENSEMBLE;Together for the Republic;TRUE;grouping: presidential coalition since 2021
+9794;FRA;LO-LCR;Workers Fight/Revolutionary Communist League;TRUE;grouping: joint EP lists 1999 and 2004
+9795;FRA;PDM;Progress and Modern Democracy;FALSE;grouping: parliamentary group 1969-1973
+9797;FRA;UDC;Union of the Right and Center;TRUE;grouping: LR-UDI-LC alliance label, used up to 2022 legislative election
+9800;FRA;UF;Union for France;FALSE;grouping: probably duplicate of 9804 (RPR-UDF 1990-1995), no source in PolPaL
+9804;FRA;UPF;Union for France;FALSE;grouping: RPR-UDF alliance 26.06.1990 - May 1995
+9805;FRA;GDR;Democratic and Republican Left Group;TRUE;grouping: parliamentary group since 2007
+9806;FRA;SI;Independent Socialists;FALSE;grouping: socialist current ca. 1880-1940
+9807;FRA;NFP;New Popular Front;TRUE;grouping: left alliance since 2024
+9841;FRA;URP;Republican Union for Progress;FALSE;grouping: Gaullist label 1967-1973
+9842;FRA;PCdG;Programme commun;FALSE;grouping: PS-PCF-MRG 1972-1977
+9862;FRA;Alternative;The Alternative;TRUE;grouping: UDI-MoDem list EP 2014
+9879;NLD;GL–PvdA;GreenLeft–Labour;TRUE;grouping: alliance since 2023
+9954;HUN;MSPA;MSZP-Parbeszed;TRUE;grouping: electoral alliance 2018
+9966;HUN;E14-PM;Together 2014–Dialogue for Hungary;TRUE;grouping: electoral alliance 2014
+9978;CZE;ODS-KDS;Civic Democratic Party – Christian Democratic Party;FALSE;grouping: electoral alliance 1992
+9979;CZE;KDU;Christian and Democratic Union;FALSE;grouping: coalition 1990-1992
+10022;CZE;WG;German Electoral Coalition;FALSE;grouping: interwar Czechoslovakia

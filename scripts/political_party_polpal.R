@@ -14,7 +14,6 @@
 #         + crosswalk with all PolPaL/PartyFacts/Wikidata details
 # ID rules: political_party_id = make_id("polpal", <polpalId>)
 #           country_id         = make_id("country", <ISO2>)
-# Run from the project folder twin4dem_wp4 (check with getwd())
 # =============================================================================
 
 library(dplyr)
@@ -29,7 +28,7 @@ raw_dir <- "data/raw/constitutional/political_party/"
 entities_file   <- paste0(raw_dir, "PolPaL_entities_2026-11-23_13-56.csv")
 linkage_file    <- paste0(raw_dir, "PolPaL_partyfacts-coreparties-2023_2026-11-23_13-57.csv")
 partyfacts_file <- paste0(raw_dir, "partyfacts-core-parties_2026-11-23.csv")
-wikidata_file   <- paste0(raw_dir, "wikidata_party_dates_2026-11-25.csv")
+wikidata_file   <- paste0(raw_dir, "wikidata_party_dates_2026-11-26.csv")
 manual_file       <- paste0(raw_dir, "polpal_manual_active_in_period.csv")
 manual_dates_file <- paste0(raw_dir, "polpal_manual_dates.csv")
 
@@ -37,8 +36,8 @@ manual_dates_file <- paste0(raw_dir, "polpal_manual_dates.csv")
 period_start <- as.Date("1997-06-12")
 
 # Data state for record_updated_at / source_system (latest download)
-data_state        <- "25.11.2026"
-source_system_txt <- "PolPaL entities 2026-11-23; dates: Wikidata 2026-11-25"
+data_state        <- "26.11.2026"
+source_system_txt <- "PolPaL entities 2026-11-23; dates: Wikidata 2026-11-26"
 
 contract_version <- "0_1_0"
 output_file    <- paste0("data/constitutional/political_party/political_party_v", contract_version, ".csv")
@@ -59,7 +58,7 @@ manual_dates <- read_csv2(manual_dates_file, col_types = cols(.default = col_cha
 iso3_to_iso2 <- c(CZE = "CZ", HUN = "HU", FRA = "FR", NLD = "NL")
 
 party_country <- entities |>
-  filter(entityType == "PARTY") |>
+  filter(entityType %in% c("PARTY", "GROUPING")) |>
   select(polpalId, countries) |>
   separate_longer_delim(countries, delim = "||") |>
   filter(countries %in% names(iso3_to_iso2)) |>
@@ -72,7 +71,7 @@ if (any(party_country$n_countries > 1)) {
 }
 
 parties <- entities |>
-  filter(entityType == "PARTY") |>
+  filter(entityType %in% c("PARTY", "GROUPING")) |>
   inner_join(select(party_country, polpalId, country_iso3), by = "polpalId") |>
   mutate(iso2 = unname(iso3_to_iso2[country_iso3]))
 
@@ -112,11 +111,17 @@ wd_dates <- wikidata |>
   )
 
 # Wikidata items used by more than one PolPaL party (e.g. predecessor and
-# successor with the same Wikidata item) cannot be assigned reliably -> not used
+# successor with the same Wikidata item) cannot be assigned reliably -> not used.
+# Groupings that share their Wikidata item with a party never use it
+# (the item describes the party, not the alliance).
 shared_wd <- parties |>
-  filter(!is.na(wikidataId)) |>
+  filter(entityType == "PARTY", !is.na(wikidataId)) |>
   count(wikidataId) |>
   filter(n > 1) |>
+  pull(wikidataId)
+
+party_qids <- parties |>
+  filter(entityType == "PARTY", !is.na(wikidataId)) |>
   pull(wikidataId)
 
 # (2) PartyFacts years via the PolPaL linkage
@@ -154,7 +159,9 @@ parties <- parties |>
                    md_dissolved = date_dissolved, date_note = note),
             by = "polpalId") |>
   mutate(
-    wd_shared    = !is.na(wikidataId) & wikidataId %in% shared_wd,
+    wd_shared    = !is.na(wikidataId) &
+                   (wikidataId %in% shared_wd |
+                   (entityType == "GROUPING" & wikidataId %in% party_qids)),
     wd_founded   = if_else(wd_shared, as.Date(NA), wd_founded),
     wd_dissolved = if_else(wd_shared, as.Date(NA), wd_dissolved),
     # manual date corrections override Wikidata
@@ -252,6 +259,7 @@ parties_out |>
     political_party_id,
     polpal_id     = polpalId,
     country_iso3,
+    entity_type   = entityType,
     name_short    = nameShort,
     name_english  = nameEnglish,
     name_original = name,
