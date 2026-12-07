@@ -1,6 +1,9 @@
-﻿institution_id;name;branch;country_id;source_system;record_updated_at
+institution_id;name;branch;country_id;source_system;record_updated_at
 FR_ex_pres;President of the French Republic;Executive;FR;;20.10.2026
 FR_ex_pm;Prime Minister of France;Executive;FR;;20.10.2026
 FR_ex_cm;Council of Ministers of France (Cabinet);Executive;FR;;20.10.2026
 FR_le_na;National Assembly;Legislative;FR;;20.10.2026
 FR_le_se;Senate;Legislative;FR;;20.10.2026
+FR_ju_cc;Constitutional Council of France;Judicial;FR;Constitution of France, Art. 56;03.12.2026
+FR_ju_ce;Council of State of France;Judicial;FR;Code de justice administrative;03.12.2026
+FR_ju_cass;Court of Cassation of France;Judicial;FR;Code de l'organisation judiciaire;03.12.2026
