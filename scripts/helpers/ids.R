@@ -4,16 +4,24 @@ TWIN4DEM_NS <- "6EB6C017-CEE7-4AE1-B0DD-4AC4A767D358"
 
 # Prefixes and keys:
 #
-#   table        prefix        key                                  example text
-#   -----------  ------------  -----------------------------------  ----------------------
-#   country      country       ISO 3166-1 alpha-2                   country:CZ
-#   institution  institution   institution code from raw data       institution:FR_EX_PRES
-#                              (ISO2 + branch + short name)
-#   chamber      chamber       chamber code from raw data           chamber:FR_LE_NA_XI
-#                              (institution code + period)
-#   cabinet      cabinet       cabinet code from raw data           cabinet:FR_EX_CM_RAFFARIN_1
-#                              (institution code + PM name + no.)
-#   political_party  polpal    PolPaL polpalId                      polpal:1691
+#   table             prefix          key                                  example text
+#   -----------       ------------    -----------------------------------  ----------------------
+#   country           country         ISO 3166-1 alpha-2                   country:CZ
+#   institution       institution     institution code from raw data       institution:FR_EX_PRES
+#                                     (ISO2 + branch + short name)
+#   chamber           chamber         chamber code from raw data           chamber:FR_LE_NA_XI
+#                                     (institution code + period)
+#   cabinet           cabinet         cabinet code from raw data           cabinet:FR_EX_CM_RAFFARIN_1
+#                                     (institution code + PM name + no.)
+#   political_party   polpal          PolPaL polpalId                      polpal:1691
+#   party_position    party_position  PolPaL polpalId + valid_from         party_position:1691:2002-05-06
+#                                     (one row per position window)
+#   court             court           court code from raw data             court:FR_JU_CC_1
+#                                     (institution code + no.)
+#   person            person          person code from raw data            person:FR_AN_PA1001
+#                                     (ISO2 + source + source id;
+#                                     AN = Assemblée nationale open data)
+
 
 
 # Builds a stable UUID from a prefix and one or more key parts,
