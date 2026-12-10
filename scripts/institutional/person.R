@@ -9,10 +9,13 @@
 #           Senators with a mandate since 01.10.1998 are matched to the AMO30 persons
 #           (same name + date of birth, or same last name + date of birth within 7 days);
 #           senators without a match are added as new persons.
+#         data/raw/institutional/person/fr_person_register.csv (ID register, read AND written)
 # Output: data/institutional/person/person_v0_1_0.csv            (contract columns)
 #         data/institutional/person/person_crosswalk_v0_1_0.csv  (source codes, Senate matricule, match type)
 # ID rule: person_id = make_id("person", "FR_AN_<uid>"), e.g. FR_AN_PA1001
 #          senators not in AMO30: make_id("person", "FR_SE_<matricule>"), e.g. FR_SE_83008P
+#          ID register: a person keeps the code it got when it first appeared, even if it
+#          later shows up in another source (e.g. a senator who becomes a deputy).
 # =============================================================================
 
 library(dplyr)
@@ -33,6 +36,7 @@ senate_mandates  <- "data/raw/institutional/person/ODSEN_ELUSEN.csv"
 data_state       <- "10.12.2026"   # download date of the source files
 source_system    <- "Assemblée nationale open data (AMO30)"
 source_senate    <- "Sénat open data (data.senat.fr)"
+register_file    <- "data/raw/institutional/person/fr_person_register.csv"
 senate_from      <- as.Date("1998-10-01")   # first Senate period in the chamber table
 max_dob_diff     <- 7                       # days, for the fallback match
 
@@ -199,6 +203,61 @@ new_senators <- senators |>
 person <- bind_rows(person, new_senators)
 
 
+# 3c. ID register: reuse the code a person got when it first appeared
+# The register lists every person code ever given, with all known source IDs.
+# On the first run it does not exist yet and is created from the codes above.
+register <- if (file.exists(register_file)) {
+  read_csv(register_file, col_types = cols(.default = col_character()))
+} else {
+  message("No ID register yet: creating ", register_file)
+  tibble(person_code = character(), an_uid = character(), senate_matricule = character(),
+         first_name = character(), last_name = character(), dob = character(), first_seen = character())
+}
+
+reg_an  <- register |> filter(!is.na(an_uid))           |> select(an_uid, code_an = person_code)
+reg_sen <- register |> filter(!is.na(senate_matricule)) |> select(matricule = senate_matricule, code_sen = person_code)
+
+person <- person |>
+  left_join(reg_an,  by = "an_uid") |>
+  left_join(reg_sen, by = "matricule")
+
+# a person whose AMO30 ID and Senate ID point to two different codes in the register:
+# two register entries are the same person -> must be merged by hand in the register
+conflict <- filter(person, !is.na(code_an), !is.na(code_sen), code_an != code_sen)
+if (nrow(conflict) > 0) {
+  print(select(conflict, first_name, last_name, dob, an_uid, matricule, code_an, code_sen))
+  stop("Persons with two codes in ", register_file, " (see above): merge the two rows by hand.")
+}
+
+person <- person |>
+  mutate(new_in_register = is.na(code_an) & is.na(code_sen),
+         person_code     = coalesce(code_an, code_sen, person_code),
+         person_id       = make_id("person", person_code)) |>
+  select(-code_an, -code_sen)
+if (anyDuplicated(person$person_code)) stop("Two persons got the same code from ", register_file)
+
+# update the register: add new persons and newly learned source IDs; never delete a row
+register_new <- person |>
+  transmute(person_code, an_uid, senate_matricule = matricule, first_name, last_name,
+            dob = format(dob, "%Y-%m-%d")) |>
+  left_join(select(register, person_code, old_an = an_uid, old_sen = senate_matricule, first_seen),
+            by = "person_code") |>
+  mutate(an_uid           = coalesce(an_uid, old_an),
+         senate_matricule = coalesce(senate_matricule, old_sen),
+         first_seen       = coalesce(first_seen, data_state)) |>
+  select(-old_an, -old_sen)
+
+gone <- anti_join(register, register_new, by = "person_code")
+if (nrow(gone) > 0) message(nrow(gone), " persons in the register are no longer in the sources ",
+                            "(kept in the register, not in the output)")
+register_new <- bind_rows(register_new, gone) |> arrange(person_code)
+
+dir.create(dirname(register_file), recursive = TRUE, showWarnings = FALSE)
+write_csv(register_new, register_file, na = "")
+message("ID register: ", sum(person$new_in_register), " new persons, ",
+        sum(!person$new_in_register), " codes reused")
+
+
 # 4. Check
 stopifnot(
   "Some required fields are empty" =
@@ -222,7 +281,7 @@ person |>
 
 person |>
   transmute(person_id, person_code, source = if_else(is.na(an_uid), "SE", "AN"),
-            source_uid = coalesce(an_uid, matricule), senate_matricule = matricule, match_type,
+            source_uid = coalesce(an_uid, matricule), an_uid, senate_matricule = matricule, match_type,
             first_name, last_name, dob = format(dob, "%Y-%m-%d"), dob_source, dod_source, office_types) |>
   write_csv(crosswalk_file, na = "")
 
@@ -230,4 +289,3 @@ message("Done: ", nrow(person), " persons -> ", output_file)
 print(count(person, source_system))
 cat("without date of birth:", sum(is.na(person$dob)), "| with date of death:", sum(!is.na(person$dod)),
     "| without district:", sum(is.na(person$district)), "\n")
-

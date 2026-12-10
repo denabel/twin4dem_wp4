@@ -12,7 +12,7 @@
 #         data/constitutional/cabinet/cabinet_v0_1_0.csv
 #         data/constitutional/chamber/chamber_v0_1_0.csv
 #         data/institutional/person/person_v0_1_0.csv
-#         data/institutional/person/person_crosswalk_v0_1_0.csv   (Senate matricule -> person_id)
+#         data/institutional/person/person_crosswalk_v0_1_0.csv   (AMO30 ID / Senate matricule -> person_id)
 #         data/raw/institutional/person/ODSEN_ELUSEN.csv         (Senate mandates)
 # Output: data/institutional/office_holding/office_holding_v0_1_0.csv            (contract columns)
 #         data/institutional/office_holding/office_holding_crosswalk_v0_1_0.csv  (names, sources, district)
@@ -252,8 +252,15 @@ message("Part 3: ", nrow(oh_senate), " Senate rows (", n_distinct(oh_senate$sena
 # ---------------------------------------------------------------------------
 # 3. Combine, drop empty intervals, IDs
 # ---------------------------------------------------------------------------
+# person_id from the person crosswalk (ID register): by AMO30 ID or by Senate matricule
+an_persons <- read_csv(person_cw_file, col_types = cols(.default = col_character())) |>
+  filter(!is.na(an_uid)) |>
+  transmute(an_uid, person_id_an = person_id)
 oh <- bind_rows(oh_cabinet, oh_chamber, oh_senate) |>
-  mutate(person_id = coalesce(person_id_sen, make_id("person", paste0("FR_AN_", an_uid))))
+  left_join(an_persons, by = "an_uid") |>
+  mutate(person_id = coalesce(person_id_sen, person_id_an))
+if (anyNA(oh$person_id)) stop(sum(is.na(oh$person_id)), " offices without a person in ", person_cw_file,
+                              ": run person.R first")
 
 # AMO30 sometimes ends the mandate of a deceased person one day too late (dateFin = day
 # after death). The contract allows valid_to = day after death at the latest -> cap there.

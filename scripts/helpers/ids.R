@@ -18,12 +18,16 @@ TWIN4DEM_NS <- "6EB6C017-CEE7-4AE1-B0DD-4AC4A767D358"
 #                                     (one row per position window)
 #   court             court           court code from raw data             court:FR_JU_CC_1
 #                                     (institution code + no.)
-#   person            person          person code                          person:FR_AN_PA1001
-#                                     (ISO2 + source + source id;          person:FR_SE_83008P
-#                                     AN = Assemblée nationale open data,
-#                                     uid PAxxxx; SE = Sénat open data,
-#                                     matricule; a senator also in AMO30
-#                                     keeps the AN code)
+#   person            person          person code from the ID register     person:FR_AN_PA1001
+#                                     (data/raw/institutional/person/      person:FR_SE_83008P
+#                                     fr_person_register.csv);
+#                                     ISO2 + source + source id of the
+#                                     source where the person FIRST
+#                                     appeared (AN = Assemblée nationale
+#                                     open data, uid PAxxxx; SE = Sénat
+#                                     open data, matricule). The code
+#                                     never changes, even if the person
+#                                     later appears in another source.
 #   office_holding    office_holding  ISO2 + source + mandate id           office_holding:FR_AN_PM423365
 #                                     (AN: AMO30 mandate uid, one row per  office_holding:FR_SE_1234_2017
 #                                     mandate; SE: Senate mandate id +
