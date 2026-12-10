@@ -3,7 +3,8 @@
 # Part 1: government offices   (institution_type = "cabinet"), since Fillon I (2007)
 # Part 2: National Assembly    (institution_type = "chamber"), legislatures XII-XVII (2002-)
 #         deputies + presidents of the Assembly
-#   (Senators are not included yet: AMO30 only has senators who also sat in joint bodies.)
+# Part 3: Senate               (institution_type = "chamber"), Senate periods since 1998
+#         senators from the Senate open data (data.senat.fr)
 #
 # Input : data/raw/institutional/person/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip
 #         data/raw/institutional/office_holding/fr_cabinet_amo_government.csv
@@ -11,10 +12,12 @@
 #         data/constitutional/cabinet/cabinet_v0_1_0.csv
 #         data/constitutional/chamber/chamber_v0_1_0.csv
 #         data/institutional/person/person_v0_1_0.csv
+#         data/institutional/person/person_crosswalk_v0_1_0.csv   (Senate matricule -> person_id)
+#         data/raw/institutional/person/ODSEN_ELUSEN.csv         (Senate mandates)
 # Output: data/institutional/office_holding/office_holding_v0_1_0.csv            (contract columns)
 #         data/institutional/office_holding/office_holding_crosswalk_v0_1_0.csv  (names, sources, district)
 #
-# Rules:
+# Rules (see "Zur Info" in the doc of open points):
 #   - AMO30 dateFin is the last day in office -> valid_to = dateFin + 1 (half-open interval).
 #   - Every office is clipped to the term of its cabinet / legislature.
 #   - Cabinet: one row per AMO30 office of type MINISTERE ("en mission" excluded); the
@@ -22,7 +25,11 @@
 #   - Chamber: one row per AMO30 mandate of type ASSEMBLEE (role "Député"); start =
 #     taking office (datePriseFonction), else dateDebut. Presidents of the Assembly get
 #     an extra row (role "Président de l'Assemblée nationale", is_head = TRUE).
+#   - Senate: one row per Senate mandate and Senate period (a 6-year mandate spans two
+#     periods of the chamber table, because half of the Senate is renewed every 3 years).
+#     The Senate end date is the last day in office, like in AMO30.
 # ID rule: office_holding_id = make_id("office_holding", "FR_AN_<mandate uid>")
+#          Senate: make_id("office_holding", "FR_SE_<mandate id>_<year of the Senate period>")
 # =============================================================================
 
 library(dplyr)
@@ -39,9 +46,11 @@ contract_version <- "0_1_0"
 cabinet_file     <- paste0("data/constitutional/cabinet/cabinet_v", contract_version, ".csv")
 chamber_file     <- paste0("data/constitutional/chamber/chamber_v", contract_version, ".csv")
 person_file      <- paste0("data/institutional/person/person_v", contract_version, ".csv")
+person_cw_file   <- paste0("data/institutional/person/person_crosswalk_v", contract_version, ".csv")
+senate_mandates  <- "data/raw/institutional/person/ODSEN_ELUSEN.csv"
 output_file      <- paste0("data/institutional/office_holding/office_holding_v", contract_version, ".csv")
 crosswalk_file   <- paste0("data/institutional/office_holding/office_holding_crosswalk_v", contract_version, ".csv")
-data_state       <- "09.12.2026"
+data_state       <- "10.12.2026"
 source_system    <- "Assemblée nationale open data (AMO30)"
 
 
@@ -189,10 +198,62 @@ message("Part 2: ", sum(!oh_chamber$is_head), " deputy mandates, ", sum(oh_chamb
 
 
 # ---------------------------------------------------------------------------
+# PART 3: Senate -> chamber (one row per mandate and Senate period)
+# ---------------------------------------------------------------------------
+read_senate <- function(f, cols) {
+  n_comment <- sum(startsWith(readLines(f, n = 50, encoding = "latin1"), "%"))
+  x <- read_csv(f, skip = n_comment + 1, col_names = FALSE, locale = locale(encoding = "latin1"),
+                col_types = cols(.default = col_character()))
+  x <- x[, unlist(cols)]
+  names(x) <- names(cols)
+  x
+}
+sen <- read_senate(senate_mandates, list(matricule = 1, mandate_id = 6, start = 8,
+                                         end_last_day = 11, end_cause = 13)) |>
+  mutate(start = as.Date(substr(start, 1, 10)), end_last_day = as.Date(substr(end_last_day, 1, 10)))
+
+# Senate periods of the chamber table (codes FR_le_se_<year>)
+senate_inst <- make_id("institution", "FR_le_se")
+sen_periods <- read_csv(chamber_file, col_types = cols(.default = col_character())) |>
+  filter(institution_id == senate_inst) |>
+  transmute(chamber_id, inst_from = as.Date(valid_from), inst_to = as.Date(valid_to),
+            period_year = format(inst_from, "%Y"),
+            inst_name = paste0("Sénat, période ", period_year))
+
+# person_id for each Senate matricule (from person.R)
+sen_persons <- read_csv(person_cw_file, col_types = cols(.default = col_character())) |>
+  filter(!is.na(senate_matricule)) |>
+  transmute(matricule = senate_matricule, person_id_sen = person_id)
+
+# a mandate overlaps a period if it starts before the period ends and ends after it starts
+oh_senate <- sen |>
+  mutate(mandate_end = end_last_day + 1) |>
+  cross_join(sen_periods) |>
+  filter(start < coalesce(inst_to, as.Date("9999-12-31")),
+         coalesce(mandate_end, as.Date("9999-12-31")) > inst_from) |>
+  inner_join(sen_persons, by = "matricule") |>
+  mutate(mandate_uid             = paste0(mandate_id, "_", chamber_id),
+         institution_instance_id = chamber_id,
+         institution_type        = "chamber",
+         is_head                 = FALSE,
+         role                    = "Sénateur",
+         valid_from              = start,
+         senate_matricule        = matricule,
+         senate_mandate_id       = mandate_id) |>
+  clip_to_instance()
+
+unmatched_sen <- setdiff(unique(sen$matricule[is.na(sen$end_last_day) | sen$end_last_day >= min(sen_periods$inst_from)]),
+                         sen_persons$matricule)
+if (length(unmatched_sen) > 0) stop(length(unmatched_sen), " senators without a person in ", person_cw_file,
+                                    ": run person.R first")
+message("Part 3: ", nrow(oh_senate), " Senate rows (", n_distinct(oh_senate$senate_mandate_id), " mandates)")
+
+
+# ---------------------------------------------------------------------------
 # 3. Combine, drop empty intervals, IDs
 # ---------------------------------------------------------------------------
-oh <- bind_rows(oh_cabinet, oh_chamber) |>
-  mutate(person_id = make_id("person", paste0("FR_AN_", an_uid)))
+oh <- bind_rows(oh_cabinet, oh_chamber, oh_senate) |>
+  mutate(person_id = coalesce(person_id_sen, make_id("person", paste0("FR_AN_", an_uid))))
 
 # AMO30 sometimes ends the mandate of a deceased person one day too late (dateFin = day
 # after death). The contract allows valid_to = day after death at the latest -> cap there.
@@ -206,12 +267,14 @@ if (any(oh$capped)) message(sum(oh$capped), " offices capped at the day after de
 empty <- filter(oh, !is.na(valid_to), valid_from >= valid_to)
 if (nrow(empty) > 0) {
   message("Dropped ", nrow(empty), " offices that lie completely outside their cabinet/legislature:")
-  print(select(empty, an_uid, role, start, end_last_day, inst_name))
+  print(select(empty, an_uid, senate_matricule, role, start, end_last_day, inst_name))
   oh <- anti_join(oh, empty, by = "mandate_uid")
 }
 
 oh <- oh |>
-  mutate(office_holding_id = make_id("office_holding", paste0("FR_AN_", mandate_uid)),
+  mutate(office_holding_id = if_else(is.na(senate_mandate_id),
+                                     make_id("office_holding", paste0("FR_AN_", mandate_uid)),
+                                     make_id("office_holding", paste0("FR_SE_", senate_mandate_id, "_", period_year))),
          source_system     = source_system,
          record_updated_at = to_iso_timestamp(data_state))
 
@@ -251,10 +314,11 @@ oh |>
 oh |>
   left_join(select(person, person_id, name), by = "person_id") |>
   arrange(institution_type, valid_from, name) |>
-  transmute(office_holding_id, person_id, name, an_uid, mandate_uid, institution_type,
+  transmute(office_holding_id, person_id, name, an_uid, senate_matricule, mandate_uid = coalesce(senate_mandate_id, mandate_uid),
+            institution_type,
             instance = inst_name, role, ministry_label,
             department, dep_number, constituency, end_cause,
-            amo_start = start, amo_taking_office = taking_office, amo_end_last_day = end_last_day,
+            source_start = start, amo_taking_office = taking_office, source_end_last_day = end_last_day,
             valid_from, valid_to) |>
   write_csv(crosswalk_file, na = "")
 
