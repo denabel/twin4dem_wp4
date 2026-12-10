@@ -21,7 +21,9 @@ TWIN4DEM_NS <- "6EB6C017-CEE7-4AE1-B0DD-4AC4A767D358"
 #   person            person          person code from raw data            person:FR_AN_PA1001
 #                                     (ISO2 + source + source id;
 #                                     AN = Assemblée nationale open data)
-
+#   office_holding    office_holding  ISO2 + source + mandate id           office_holding:FR_AN_PM423365
+#                                     (AN: AMO30 mandate uid; one row per
+#                                     mandate, government and Assembly)
 
 
 # Builds a stable UUID from a prefix and one or more key parts,
