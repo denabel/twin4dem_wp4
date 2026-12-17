@@ -222,8 +222,8 @@ sen_periods <- read_csv(chamber_file, col_types = cols(.default = col_character(
 
 # person_id for each Senate matricule (from person.R)
 sen_persons <- read_csv(person_cw_file, col_types = cols(.default = col_character())) |>
-  filter(!is.na(senate_matricule)) |>
-  transmute(matricule = senate_matricule, person_id_sen = person_id)
+  filter(source == "FR_SE") |>
+  transmute(matricule = source_uid, person_id_sen = person_id)
 
 # a mandate overlaps a period if it starts before the period ends and ends after it starts
 oh_senate <- sen |>
@@ -254,8 +254,8 @@ message("Part 3: ", nrow(oh_senate), " Senate rows (", n_distinct(oh_senate$sena
 # ---------------------------------------------------------------------------
 # person_id from the person crosswalk (ID register): by AMO30 ID or by Senate matricule
 an_persons <- read_csv(person_cw_file, col_types = cols(.default = col_character())) |>
-  filter(!is.na(an_uid)) |>
-  transmute(an_uid, person_id_an = person_id)
+  filter(source == "FR_AN") |>
+  transmute(an_uid = source_uid, person_id_an = person_id)
 oh <- bind_rows(oh_cabinet, oh_chamber, oh_senate) |>
   left_join(an_persons, by = "an_uid") |>
   mutate(person_id = coalesce(person_id_sen, person_id_an))

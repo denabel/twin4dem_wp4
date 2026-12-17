@@ -151,8 +151,8 @@ if (any(pm$cut)) message(sum(pm$cut), " windows shortened because the next party
 
 # 5. person_id, death rule, IDs
 persons <- read_csv(person_cw_file, col_types = cols(.default = col_character())) |>
-  filter(!is.na(an_uid)) |>
-  select(an_uid, person_id)
+  filter(source == "FR_AN") |>
+  transmute(an_uid = source_uid, person_id)
 pm <- left_join(pm, persons, by = "an_uid")
 if (anyNA(pm$person_id)) stop(sum(is.na(pm$person_id)), " windows without a person in ", person_cw_file,
                               ": run person.R first")
