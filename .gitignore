@@ -5,3 +5,11 @@
 data/raw/roll_call/
 scripts/old/
 repo_structure.txt
+
+# large or local-only files (not for GitHub)
+data/unclassified/*.csv
+data/unclassified/*.zip
+data/unclassified/fr_groups.rds
+data/unclassified/fr_mps.rds
+data/raw/FR_list_v0_2.xlsx
+readme_inventory.txt
