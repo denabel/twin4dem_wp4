@@ -57,6 +57,7 @@ person_sources <- tribble(
   "FR_AN", "script", "scripts/institutional/person_sources/fr_amo30.R",   FALSE,
   "FR_SE", "script", "scripts/institutional/person_sources/fr_senate.R",  TRUE
   , "FR_CC", "csv",  "data/raw/institutional/person/fr_cc_persons.csv",   FALSE
+  , "FR_PL", "script", "scripts/institutional/person_sources/fr_party_leaders.R", FALSE
 )
 
 contract_version <- "0_1_0"
